@@ -72,6 +72,8 @@ async def register_face(
         return JSONResponse({"ok": False, "message": "No face detected."}, status_code=400)
 
     sid = str(student_id).strip()
+    if not sid or not all(c.isalnum() or c in "-_" for c in sid):
+        return JSONResponse({"ok": False, "message": "Invalid student ID."}, status_code=400)
     display_name = name.strip() or load_users().get(sid, {}).get("name", sid)
     safe_name = "".join(c if c.isalnum() or c in (" ", "-", "_") else "_" for c in display_name).strip().replace(" ", "_")
     folder = os.path.join(DATASET_DIR, f"{sid}_{safe_name}")
