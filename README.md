@@ -26,6 +26,12 @@ It combines a FastAPI web application with MTCNN face detection, pretrained Face
 
 The system is designed as a local educational prototype, not a verified production biometric identity system.
 
+<div align="center">
+  <img src="docs/assets/visionroll-overview.svg" width="100%" alt="VisionRoll system overview: student webcam request, MTCNN and FaceNet recognition engine, pending staff review and local attendance storage."/>
+</div>
+
+*Project overview illustration — conceptual student portal, recognition engine and staff portal, with no real student data.*
+
 ## Application Modules
 
 <table>
@@ -85,6 +91,15 @@ The system is designed as a local educational prototype, not a verified producti
 
 ## System Architecture
 
+<div align="center">
+  <img src="docs/assets/visionroll-workflow.svg" width="100%" alt="VisionRoll workflow showing student enrollment, embedding gallery generation, attendance request, face matching, rejection or pending status, teacher confirmation and CSV attendance log."/>
+</div>
+
+*End-to-end workflow — enrollment builds the gallery; a daily attendance request matches against that gallery and requires staff review.*
+
+<details>
+<summary><b>View technical architecture diagram</b></summary>
+
 ```mermaid
 flowchart LR
     A[Staff enrollment] --> B[Consenting student captures samples]
@@ -106,6 +121,8 @@ flowchart LR
     class D,M storage
     class K pending
 ```
+
+</details>
 
 ### Recognition Pipeline
 
@@ -257,7 +274,7 @@ See the [complete project structure](docs/PROJECT_STRUCTURE.md) for further deta
 
 ## Screenshots and Demonstration
 
-The repository contains the web templates and a [screenshot checklist](docs/screenshots/README.txt), but does not currently contain actual interface screenshots. The banner and architecture diagram above are conceptual project visuals.
+The repository contains the web templates and a [screenshot checklist](docs/screenshots/README.txt), but does not currently contain actual interface screenshots. The banner, system overview and workflow illustrations above are conceptual project visuals, not screenshots.
 
 For portfolio screenshots, capture the running application with synthetic accounts, and remove personal records, face images and other identifying details.
 

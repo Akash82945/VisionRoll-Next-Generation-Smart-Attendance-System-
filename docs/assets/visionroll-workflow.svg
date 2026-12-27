@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+<title id="title">How VisionRoll works</title>
+<desc id="desc">Two linked workflows. Enrollment: authorize student, collect samples, MTCNN aligns faces, FaceNet generates embeddings and stores the gallery. Attendance: open a session, student submits webcam image, detector and encoder compare it to the gallery; rejected matches go to retry or manual review, accepted matches become pending and require teacher confirmation before attendance log.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#18152c"/><stop offset="1" stop-color="#100e20"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#ab92e7" stroke-opacity=".08" fill="none"/></pattern>
+<linearGradient id="screen" x2="0" y2="1"><stop stop-color="#32264d"/><stop offset="1" stop-color="#211b37"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a98cde"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#83d2b5"/></marker>
+<clipPath id="frame"><rect width="1200" height="690" rx="16"/></clipPath>
+</defs>
+<g font-family="Arial,Helvetica,sans-serif" clip-path="url(#frame)">
+<rect width="1200" height="690" fill="url(#bg)"/><rect width="1200" height="690" fill="url(#grid)"/>
+<rect width="1200" height="5" fill="#ba9fff"/>
+<text x="40" y="50" fill="#bfa8ff" font-weight="700" font-size="14" letter-spacing="2.6">VISIONROLL / END-TO-END WORKFLOW</text>
+<text x="38" y="96" fill="#f8f4ff" font-size="36" font-weight="700">Enrollment, recognition and review</text>
+<text x="40" y="125" fill="#b8accd" font-size="17">Gallery generation is performed separately from daily attendance.</text>
+
+<!-- Enrollment lane -->
+<rect x="38" y="153" width="1124" height="162" rx="14" fill="#231b36" stroke="#654e8d"/>
+<text x="57" y="181" font-size="16" fill="#d5c1ff" font-weight="700" letter-spacing="1.4">A. ENROLLMENT &amp; GALLERY GENERATION</text>
+<g fill="#322749" stroke="#8267a9">
+<rect x="58" y="201" width="190" height="92" rx="7"/><rect x="280" y="201" width="190" height="92" rx="7"/>
+<rect x="502" y="201" width="190" height="92" rx="7"/><rect x="724" y="201" width="190" height="92" rx="7"/>
+<rect x="946" y="201" width="196" height="92" rx="7" fill="#3e2f58" stroke="#bda1f4"/>
+</g>
+<g font-weight="700" font-size="16" fill="#f5f0ff" text-anchor="middle">
+<text x="153" y="234">Register student</text><text x="375" y="234">Collect samples</text><text x="597" y="234">Detect &amp; align</text><text x="819" y="234">Encode faces</text><text x="1044" y="234">Save gallery</text>
+</g>
+<g font-size="13" text-anchor="middle" fill="#c9b8e1">
+<text x="153" y="260">Authorized account</text><text x="375" y="260">Consented capture</text><text x="597" y="260">MTCNN</text><text x="819" y="260">FaceNet embeddings</text><text x="1044" y="260">JSON per student</text>
+</g>
+<g stroke="#a98cde" stroke-width="2.2" marker-end="url(#arrow)"><path d="M250 247H275"/><path d="M472 247H497"/><path d="M694 247H719"/><path d="M916 247H941"/></g>
+
+<!-- Attendance lane -->
+<rect x="38" y="335" width="1124" height="298" rx="14" fill="#211a35" stroke="#654e8d"/>
+<text x="57" y="364" font-size="16" fill="#d5c1ff" font-weight="700" letter-spacing="1.4">B. DAILY ATTENDANCE REQUEST</text>
+<g fill="#322749" stroke="#8267a9">
+<rect x="58" y="384" width="190" height="92" rx="7"/><rect x="280" y="384" width="190" height="92" rx="7"/>
+<rect x="502" y="384" width="190" height="92" rx="7"/>
+<rect x="725" y="384" width="190" height="92" rx="7" fill="#473555" stroke="#bda1f4"/>
+</g>
+<g font-size="16" font-weight="700" text-anchor="middle" fill="#f5f0ff">
+<text x="153" y="417">Open session</text><text x="375" y="417">Webcam request</text><text x="597" y="417">Extract features</text><text x="820" y="417">Compare gallery</text>
+</g>
+<g font-size="13" text-anchor="middle" fill="#c9b8e1">
+<text x="153" y="443">Teacher / subject</text><text x="375" y="443">Logged-in student</text><text x="597" y="443">MTCNN + FaceNet</text><text x="820" y="443">Cosine similarity</text>
+</g>
+<g stroke="#a98cde" stroke-width="2.2" marker-end="url(#arrow)"><path d="M250 430H275"/><path d="M472 430H497"/><path d="M694 430H720"/></g>
+<path d="M1044 294V321H820V380" stroke="#a98cde" stroke-width="2.1" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+<text x="940" y="316" fill="#d2befc" font-size="11" font-weight="700" text-anchor="middle">ENROLLED GALLERY</text>
+<!-- decision and outcomes -->
+<path d="M1027 379L1138 430L1027 481L918 430Z" fill="#3d2f53" stroke="#bfa8ff" stroke-width="1.8"/>
+<text x="1027" y="425" fill="#fff5ff" font-weight="700" text-anchor="middle" font-size="15">Accepted</text>
+<text x="1027" y="445" fill="#fff5ff" font-weight="700" text-anchor="middle" font-size="15">match?</text>
+<path d="M915 430H918" stroke="#a98cde" stroke-width="2.2" marker-end="url(#arrow)"/>
+<!-- outcome cards -->
+<g stroke-width="1.2">
+<rect x="58" y="523" width="226" height="85" rx="8" fill="#293c38" stroke="#68ad94"/>
+<rect x="337" y="523" width="226" height="85" rx="8" fill="#303747" stroke="#698aa3"/>
+<rect x="616" y="523" width="226" height="85" rx="8" fill="#45372d" stroke="#c79861"/>
+<rect x="920" y="523" width="222" height="85" rx="8" fill="#3c2d3b" stroke="#a777a0"/>
+</g>
+<g font-size="16" font-weight="700" text-anchor="middle">
+<text x="171" y="556" fill="#a9e5c8">Attendance log</text><text x="450" y="556" fill="#d9dcfa">Teacher review</text><text x="729" y="556" fill="#f6d6a7">Pending record</text><text x="1031" y="556" fill="#eed3ed">Retry / manual review</text>
+</g>
+<g font-size="13" text-anchor="middle" fill="#c9b8e1">
+<text x="171" y="581">CSV + analytics</text><text x="450" y="581">Confirm record</text><text x="729" y="581">Not yet confirmed</text><text x="1031" y="581">No attendance assumed</text>
+</g>
+<g stroke="#83d2b5" stroke-width="2.4" fill="none" marker-end="url(#green)"><path d="M1027 481V499H729V519"/><path d="M614 565H567"/><path d="M335 565H288"/></g>
+<text x="797" y="494" font-weight="700" font-size="12" fill="#a9e5c8">YES</text>
+<path d="M1138 430H1151V506H1031V519" stroke="#b899c7" stroke-width="2.1" fill="none" marker-end="url(#arrow)"/>
+<text x="1144" y="493" font-weight="700" font-size="12" fill="#dcb5df" text-anchor="end">NO</text>
+<text x="40" y="665" fill="#b8accd" font-size="13">Conceptual workflow · successful recognition creates a pending record, not an automatically confirmed attendance entry.</text>
+</g></svg>

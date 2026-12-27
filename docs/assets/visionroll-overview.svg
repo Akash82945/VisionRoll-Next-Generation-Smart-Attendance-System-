@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+<title id="title">What is VisionRoll?</title>
+<desc id="desc">A conceptual diagram of the student portal, computer vision recognition service and staff portal. Attendance requests become pending records for staff to review; confirmed attendance is stored in the local log.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#18152c"/><stop offset="1" stop-color="#100e20"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#ab92e7" stroke-opacity=".08" fill="none"/></pattern>
+<linearGradient id="screen" x2="0" y2="1"><stop stop-color="#32264d"/><stop offset="1" stop-color="#211b37"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a98cde"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#83d2b5"/></marker>
+<clipPath id="frame"><rect width="1200" height="600" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#frame)" font-family="Arial,Helvetica,sans-serif">
+<rect width="1200" height="600" fill="url(#bg)"/><rect x="0" y="0" width="1200" height="600" fill="url(#grid)"/>
+<rect width="1200" height="5" fill="#ba9fff"/>
+<text x="42" y="53" fill="#bfa8ff" font-weight="700" font-size="14" letter-spacing="2.6">VISIONROLL / SYSTEM OVERVIEW</text>
+<text x="40" y="98" fill="#f8f4ff" font-size="36" font-weight="700">From webcam request to reviewed attendance</text>
+<text x="42" y="127" fill="#b8accd" font-size="17">A local educational prototype connecting student and staff portals with computer vision.</text>
+
+<!-- Student device -->
+<rect x="40" y="164" width="322" height="310" rx="13" fill="#211a36" stroke="#594576"/>
+<text x="60" y="193" fill="#d2befc" font-size="15" letter-spacing="1.5" font-weight="700">STUDENT PORTAL</text>
+<rect x="68" y="217" width="266" height="161" rx="9" fill="#0f0d20" stroke="#8973b9" stroke-width="2"/>
+<rect x="80" y="230" width="242" height="135" rx="4" fill="url(#screen)"/>
+<circle cx="201" cy="224" r="2.5" fill="#c6b5ef"/>
+<rect x="144" y="244" width="110" height="109" rx="6" fill="#171326" stroke="#66518f"/>
+<path d="M155 270V254H171M227 254H243V270M243 326V342H227M171 342H155V326" stroke="#cbb3fd" stroke-width="2.4" fill="none"/>
+<ellipse cx="199" cy="291" rx="25" ry="33" fill="none" stroke="#c9b4f2" stroke-width="2.4"/>
+<path d="M180 284L199 304L218 284M180 284L188 317L199 304L210 317L218 284" stroke="#9e80d1" stroke-width="1" fill="none"/>
+<g fill="#eca6d2"><circle cx="180" cy="284" r="3"/><circle cx="218" cy="284" r="3"/><circle cx="199" cy="304" r="3"/><circle cx="188" cy="317" r="3"/><circle cx="210" cy="317" r="3"/></g>
+<path d="M44 379H358L332 391H70Z" fill="#927fc0"/>
+<text x="60" y="419" fill="#f5f0ff" font-size="18" font-weight="700">Webcam attendance request</text>
+<text x="60" y="445" fill="#b8accd" font-size="14">Student account + active session</text>
+
+<!-- Service -->
+<rect x="439" y="164" width="322" height="310" rx="13" fill="#251e3b" stroke="#745ba0"/>
+<text x="460" y="193" fill="#d2befc" font-size="15" letter-spacing="1.5" font-weight="700">RECOGNITION ENGINE</text>
+<g fill="url(#screen)" stroke="#8065ac">
+<rect x="466" y="218" width="268" height="46" rx="6"/>
+<rect x="466" y="278" width="268" height="46" rx="6"/>
+<rect x="466" y="338" width="268" height="46" rx="6"/>
+</g>
+<g fill="#bc9ffd"><circle cx="484" cy="241" r="4.5"/><circle cx="484" cy="301" r="4.5"/><circle cx="484" cy="361" r="4.5"/></g>
+<g fill="#f5f0ff" font-size="17" font-weight="700">
+<text x="499" y="247">MTCNN · detect &amp; align</text><text x="499" y="307">FaceNet · encode face</text><text x="499" y="367">Cosine similarity · match</text>
+</g>
+<g stroke="#a98cde" stroke-width="1.7" marker-end="url(#arrow)"><path d="M600 264V277"/><path d="M600 324V337"/></g>
+<text x="460" y="419" fill="#f5f0ff" font-size="18" font-weight="700">FastAPI + PyTorch</text>
+<text x="460" y="445" fill="#b8accd" font-size="14">Compare with enrolled gallery</text>
+<!-- Staff device -->
+<rect x="838" y="164" width="322" height="310" rx="13" fill="#211a36" stroke="#594576"/>
+<text x="859" y="193" fill="#d2befc" font-size="15" letter-spacing="1.5" font-weight="700">STAFF PORTAL</text>
+<rect x="860" y="217" width="278" height="164" rx="8" fill="#0f0d20" stroke="#8973b9" stroke-width="2"/>
+<rect x="871" y="230" width="256" height="137" rx="4" fill="url(#screen)"/>
+<text x="882" y="250" font-size="12" font-weight="700" fill="#d9cdf6">ATTENDANCE REVIEW</text>
+<path d="M882 262H1116" stroke="#63527e"/>
+<g fill="#cbb8f6"><circle cx="890" cy="282" r="7"/><circle cx="890" cy="310" r="7"/><circle cx="890" cy="338" r="7"/></g>
+<g fill="#e6dff2" font-size="11"><text x="905" y="286">Attendance request</text><text x="905" y="314">Staff confirmation</text><text x="905" y="342">Attendance log</text></g>
+<rect x="1042" y="272" width="70" height="18" rx="4" fill="#5e452e"/><text x="1077" y="285" fill="#f9d6a8" font-size="10" text-anchor="middle">Pending</text>
+<rect x="1042" y="300" width="70" height="18" rx="4" fill="#244c45"/><text x="1077" y="313" fill="#a3e8c9" font-size="10" text-anchor="middle">Reviewed</text>
+<rect x="1042" y="328" width="70" height="18" rx="4" fill="#3c345d"/><text x="1077" y="341" fill="#d2befc" font-size="10" text-anchor="middle">Recorded</text>
+<path d="M981 381H1017V391H981Z" fill="#927fc0"/><path d="M952 396H1046" stroke="#927fc0" stroke-width="7" stroke-linecap="round"/>
+<text x="859" y="419" fill="#f5f0ff" font-size="18" font-weight="700">Teacher confirms record</text>
+<text x="859" y="445" fill="#b8accd" font-size="14">Manage sessions &amp; export reports</text>
+
+<!-- Connectors -->
+<path d="M369 320H429" stroke="#a98cde" stroke-width="3" fill="none" marker-end="url(#arrow)"/><text x="400" y="307" fill="#c9b6ed" font-size="11" text-anchor="middle">Request</text>
+<path d="M768 320H828" stroke="#a98cde" stroke-width="3" fill="none" marker-end="url(#arrow)"/><text x="799" y="307" fill="#f5cf9a" font-size="11" text-anchor="middle">Pending</text>
+
+<rect x="40" y="499" width="1120" height="62" rx="9" fill="#2b2443" stroke="#594576"/>
+<g font-size="15" font-weight="700" fill="#e9dfff"><text x="63" y="526">Local data storage</text><text x="360" y="526">JSON embedding gallery</text><text x="680" y="526">CSV attendance records</text></g>
+<g font-size="12" fill="#b8accd"><text x="63" y="546">Development environment</text><text x="360" y="546">Keep biometric features private</text><text x="680" y="546">Confirmed records &amp; reporting</text></g>
+<text x="40" y="586" fill="#b8accd" font-size="12">Conceptual illustration, not a screenshot or a live camera feed. No real student data is shown.</text>
+</g></svg>
