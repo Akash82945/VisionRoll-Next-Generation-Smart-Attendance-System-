@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">VisionRoll — Next Generation Smart Attendance System</title>
+<desc id="desc">Violet computer vision architecture illustration: camera, MTCNN, FaceNet embedding, cosine match and teacher review.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100e23"/><stop offset="1" stop-color="#27203f"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#b9a1ff"/><stop offset="1" stop-color="#f192cf"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c2a7ff" stroke-opacity=".085"/></pattern>
+<clipPath id="clip"><rect width="1200" height="320" rx="16"/></clipPath>
+<style>
+.scan{animation:scan 3.5s ease-in-out 2 alternate}
+@keyframes scan{0%{transform:translateY(-28px);opacity:.35}100%{transform:translateY(30px);opacity:.95}}
+@media(prefers-reduced-motion:reduce){.scan{animation:none}}
+</style>
+</defs>
+<g clip-path="url(#clip)" font-family="Arial,Helvetica,sans-serif">
+<rect width="1200" height="320" fill="url(#bg)"/><rect x="674" width="526" height="320" fill="url(#grid)"/>
+<rect width="1200" height="4" fill="url(#accent)"/>
+<path d="M658 25V295" stroke="#594b80"/>
+<text x="49" y="58" font-size="13" fill="#c8b9f3" font-weight="700" letter-spacing="3">COMPUTER VISION · ACADEMIC PROJECT</text>
+<text x="45" y="125" font-size="66" fill="#fbf8ff" font-weight="700" letter-spacing="-2">VisionRoll</text>
+<text x="49" y="162" font-size="27" fill="#c2a2ff" font-weight="700">Next Generation Smart Attendance</text>
+<text x="49" y="204" font-size="18" fill="#d0c6e4">Face verification, session management</text>
+<text x="49" y="232" font-size="18" fill="#d0c6e4">and teacher-reviewed attendance records.</text>
+<path d="M49 255H606" stroke="#594b80"/>
+<text x="49" y="283" font-size="14" letter-spacing=".4" fill="#e6dffa" font-weight="700">MTCNN  /  FACENET  /  PYTORCH  /  FASTAPI</text>
+<rect x="690" y="28" width="462" height="264" rx="12" fill="#17132b" stroke="#574773"/>
+<text x="712" y="55" fill="#c8b9f3" font-size="12" font-weight="700" letter-spacing="2">RECOGNITION PIPELINE</text>
+<g transform="translate(714 75)">
+<rect width="130" height="142" rx="6" fill="#211c36" stroke="#594b80"/>
+<path d="M13 38V13H38 M92 13H117V38 M117 104V129H92 M38 129H13V104" fill="none" stroke="#c2a2ff" stroke-width="2"/>
+<path d="M42 54Q65 32 88 54L91 78Q89 99 65 109Q41 99 39 78Z" fill="none" stroke="#ad98e2" stroke-width="2"/>
+<path d="M45 61L65 81L84 61M45 61L51 93L65 81L79 93L84 61M51 93L79 93" fill="none" stroke="#806cb8" stroke-width="1"/>
+<g fill="#e6b4fa"><circle cx="45" cy="61" r="3"/><circle cx="84" cy="61" r="3"/><circle cx="65" cy="81" r="3"/><circle cx="51" cy="93" r="3"/><circle cx="79" cy="93" r="3"/></g>
+<path class="scan" d="M19 73H111" stroke="#f192cf" stroke-width="2" opacity=".8"/>
+</g>
+<g transform="translate(860 80)" fill="none" stroke="#806cb8" stroke-width="1.5">
+<path d="M0 66H14M9 61L14 66L9 71"/>
+<rect x="23" y="0" width="236" height="36" rx="5" fill="#292140"/><rect x="23" y="49" width="236" height="36" rx="5" fill="#292140"/><rect x="23" y="98" width="236" height="36" rx="5" fill="#292140"/>
+<path d="M141 36V49M141 85V98"/>
+</g>
+<g fill="#ede7ff" font-size="14" font-weight="700"><text x="899" y="104">MTCNN · detect &amp; align</text><text x="899" y="153">FaceNet · embedding</text><text x="899" y="202">Cosine similarity · match</text></g>
+<path d="M712 230H1130" stroke="#46395e"/>
+<circle cx="723" cy="254" r="5" fill="#f3bf7a"/><text x="737" y="259" font-size="13" fill="#f2d19e" font-weight="700">Pending record</text>
+<path d="M844 254H886M879 248L886 254L879 260" stroke="#beacd9" fill="none" stroke-width="1.5"/>
+<text x="899" y="259" font-size="13" fill="#ede7ff" font-weight="700">Teacher review</text>
+<text x="712" y="279" font-size="10" fill="#a99aba">Conceptual architecture · not a live camera feed</text>
+</g>
+</svg>
