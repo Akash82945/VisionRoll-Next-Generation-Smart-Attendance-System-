@@ -177,7 +177,7 @@ Use one of these:
 ### Login fails
 
 - Check username and password carefully.
-- For student password reset, use **Forgot Password** and correct student name.
+- To reset a password or create a staff account, run `python scripts/set_password.py <username>` on the server machine.
 - Confirm account role (teacher/student) matches selected login type.
 
 ### Server not reachable on Wi-Fi

@@ -1,5 +1,6 @@
 import base64
 import os
+import secrets
 import urllib.parse
 from datetime import datetime
 from typing import List
@@ -7,8 +8,8 @@ from typing import List
 import cv2
 import numpy as np
 import pandas as pd
-from fastapi import APIRouter, FastAPI, File, Form, Request, UploadFile
-from fastapi.responses import JSONResponse, RedirectResponse, Response
+from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse, RedirectResponse, Response, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
@@ -26,7 +27,6 @@ from src.services.auth_service import (
     list_students,
     load_users,
     register_student,
-    reset_password,
 )
 from src.services.recognition_service import recognize_from_image_bytes
 from src.services.training_service import train_model
@@ -43,7 +43,8 @@ from src.services.embedding_service import get_embedding_store
 from src.services.facenet_mtcnn_service import extract_largest_aligned_face_rgb
 
 app = FastAPI(title="VisionRoll Next Generation")
-SESSION_SECRET = os.getenv("SESSION_SECRET", "face-attendance-secret-key-change-this")
+# Set SESSION_SECRET to keep users signed in across restarts.
+SESSION_SECRET = os.getenv("SESSION_SECRET") or secrets.token_hex(32)
 app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET)
 ATTENDANCE_SESSION = {"active": False, "subject": "", "opened_by": "", "opened_at": ""}
 
@@ -55,7 +56,20 @@ templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "web", "templates")
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "web", "static")), name="static")
 MEDIA_DIR = os.path.join(BASE_DIR, "data", "Profile_Photos")
 os.makedirs(MEDIA_DIR, exist_ok=True)
-app.mount("/media", StaticFiles(directory=MEDIA_DIR), name="media")
+
+
+@app.get("/media/{filename}")
+def profile_photo(request: Request, filename: str):
+    """Profile photos: staff can view any, students only their own."""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Sign in required.")
+    if user["role"] not in ("admin", "teacher") and filename != f"{user['username']}.jpg":
+        raise HTTPException(status_code=403, detail="Not allowed.")
+    path = os.path.join(MEDIA_DIR, os.path.basename(filename))
+    if not os.path.isfile(path):
+        raise HTTPException(status_code=404, detail="Not found.")
+    return FileResponse(path)
 
 # Handled below
 
@@ -232,8 +246,17 @@ def api_notifications(limit: int = 10):
     return {"items": list(reversed(items))}
 
 
-app.include_router(api)
-app.include_router(face_router, prefix="/api")
+def require_staff(request: Request):
+    """Reject API calls that do not come from a signed-in teacher or admin."""
+    user = request.session.get("user")
+    if not user:
+        raise HTTPException(status_code=401, detail="Sign in required.")
+    if user["role"] not in ("admin", "teacher"):
+        raise HTTPException(status_code=403, detail="Staff access required.")
+
+
+app.include_router(api, dependencies=[Depends(require_staff)])
+app.include_router(face_router, prefix="/api", dependencies=[Depends(require_staff)])
 
 
 def _embeddings_ready() -> bool:
@@ -247,41 +270,7 @@ def login_page(request: Request):
         if role in ("admin", "teacher"):
             return RedirectResponse(url="/admin/dashboard", status_code=302)
         return RedirectResponse(url="/student/dashboard", status_code=302)
-    return templates.TemplateResponse("login.html", {"request": request, "error": None})
-
-
-@app.get("/forgot-password")
-def forgot_password_page(request: Request):
-    return templates.TemplateResponse(
-        "forgot_password.html",
-        {"request": request, "error": None, "success": None},
-    )
-
-
-@app.post("/forgot-password")
-def forgot_password(
-    request: Request,
-    username: str = Form(...),
-    role: str = Form(...),
-    name: str = Form(""),
-    new_password: str = Form(...),
-):
-    ok, message = reset_password(
-        username=username.strip(),
-        role=role.strip(),
-        name=name.strip(),
-        new_password=new_password.strip(),
-    )
-    if not ok:
-        return templates.TemplateResponse(
-            "forgot_password.html",
-            {"request": request, "error": message, "success": None},
-            status_code=400,
-        )
-    return templates.TemplateResponse(
-        "forgot_password.html",
-        {"request": request, "error": None, "success": message},
-    )
+    return templates.TemplateResponse(request, "login.html", {"request": request, "error": None})
 
 
 @app.post("/login")
@@ -289,27 +278,27 @@ def login(request: Request, login_type: str = Form(...), username: str = Form(..
     ok, role = authenticate(username.strip(), password.strip())
     if not ok:
         return templates.TemplateResponse(
-            "login.html",
+            request, "login.html",
             {"request": request, "error": "Invalid credentials."},
             status_code=400,
         )
 
     if login_type == "admin" and role != "admin":
         return templates.TemplateResponse(
-            "login.html",
+            request, "login.html",
             {"request": request, "error": "This account is not an admin account."},
             status_code=403,
         )
     # "Teacher" and "Admin" use the same admin dashboard in this app.
     if login_type == "teacher" and role not in ("admin", "teacher"):
         return templates.TemplateResponse(
-            "login.html",
+            request, "login.html",
             {"request": request, "error": "This account is not an admin account."},
             status_code=403,
         )
     if login_type == "student" and role != "student":
         return templates.TemplateResponse(
-            "login.html",
+            request, "login.html",
             {"request": request, "error": "This account is not a student account."},
             status_code=403,
         )
@@ -365,7 +354,7 @@ async def student_dashboard(request: Request):
         except Exception as inner_e:
             print(f"Inner student stats error: {inner_e}")
             
-        return templates.TemplateResponse("student_dashboard.html", {"request": request, "user": user, "stats": stats})
+        return templates.TemplateResponse(request, "student_dashboard.html", {"request": request, "user": user, "stats": stats})
     except Exception as e:
         print(f"CRITICAL Dashboard Error: {e}")
         return Response(content=f"Dashboard Error: {str(e)}", status_code=500)
@@ -377,7 +366,7 @@ async def student_profile_page(request: Request):
     if redirect:
         return redirect
     return templates.TemplateResponse(
-        "student_profile.html",
+        request, "student_profile.html",
         {
             "request": request,
             "user": user,
@@ -953,7 +942,7 @@ def admin_dashboard_page(request: Request, msg: str = "", ok: str = ""):
         return redirect
     stats = _admin_stats()
     return templates.TemplateResponse(
-        "admin_dashboard.html",
+        request, "admin_dashboard.html",
         {
             "request": request,
             "user": user,
@@ -972,7 +961,7 @@ def admin_students_page(request: Request, msg: str = "", ok: str = ""):
         return redirect
     students = _students_for_admin()
     return templates.TemplateResponse(
-        "admin_students.html",
+        request, "admin_students.html",
         {
             "request": request,
             "user": user,
@@ -1145,7 +1134,7 @@ def admin_attendance_analytics(request: Request, msg: str = "", ok: str = ""):
     recent_rows = recent.to_dict("records") if not recent.empty else []
 
     return templates.TemplateResponse(
-        "admin_attendance.html",
+        request, "admin_attendance.html",
         {
             "request": request,
             "user": user,
